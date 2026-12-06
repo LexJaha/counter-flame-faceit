@@ -1,8 +1,6 @@
-# CounterFlame
+# Counter Flame
 
-Clean Next.js foundation.
-
-The previous application pages, category modules, API routes, backend helpers, Supabase schema/migrations, and old roadmap documents have been removed from the main branch.
+A competitive gaming platform concept built with Next.js.
 
 ## Development
 
@@ -11,4 +9,21 @@ npm install
 npm run dev
 ```
 
-The application currently contains only a minimal landing page. New features can be added deliberately from this clean foundation.
+## Quality checks
+
+```bash
+npm run typecheck
+npm run build
+```
+
+## Current foundation
+
+- New Counter Flame visual identity and SVG emblem
+- Animated welcome / arena entry experience
+- Responsive landing page
+- 1v1, 2v2, 3v3, 4v4 and 5v5 format selection
+- Competitive principles and platform introduction
+
+## Important
+
+The current interface is a frontend foundation. Player authentication, matchmaking, rankings, teams and verified match results must be connected to a production backend before they can be used as live services.

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Counter Flame FACEIT",
-  description: "A competitive gaming platform for matchmaking, rankings and community.",
-  applicationName: "Counter Flame FACEIT",
+  title: "Counter Flame — Competitive Arena",
+  description: "A new competitive home. Find your rivals, build your squad and earn your place.",
+  applicationName: "Counter Flame",
   themeColor: "#08090b",
 };
 
