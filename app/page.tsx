@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, ChevronRight, Crosshair, Flame, Gamepad2, Menu, ShieldCheck, Swords, Trophy, Users, X, Zap } from "lucide-react";
 
 const modes = [
@@ -12,7 +12,19 @@ const modes = [
 ];
 
 export default function Home() {
-  const [announcement, setAnnouncement] = useState(true);
+  const [announcement, setAnnouncement] = useState(false);
+  const [announcementReady, setAnnouncementReady] = useState(false);
+
+  useEffect(() => {
+    const accepted = window.localStorage.getItem("cf-announcement-accepted") === "true";
+    setAnnouncement(!accepted);
+    setAnnouncementReady(true);
+  }, []);
+
+  const dismissAnnouncement = () => {
+    window.localStorage.setItem("cf-announcement-accepted", "true");
+    setAnnouncement(false);
+  };
   const [menu, setMenu] = useState(false);
   const [selected, setSelected] = useState("5v5");
   const [notice, setNotice] = useState("");
@@ -24,20 +36,20 @@ export default function Home() {
 
   return (
     <main className="cf-app">
-      {announcement && (
+      {announcementReady && announcement && (
         <div className="announcement-screen" role="dialog" aria-modal="true" aria-labelledby="announcement-title">
           <div className="announcement-card">
             <div className="announcement-topline"><span>CF / OFFICIAL ANNOUNCEMENT</span><span>NO. 001 — 2026</span></div>
             <div className="announcement-logo"><img src="/counterflame-logo.svg" alt="Counter Flame CF logo" /></div>
             <div className="announcement-label"><i /> THE NEXT CHAPTER STARTS NOW</div>
             <h1 id="announcement-title">WELCOME TO<br/><em>COUNTER FLAME.</em></h1>
-            <p className="announcement-lead">A new competitive arena is being built.</p>
-            <p className="announcement-body">Counter Flame is preparing a fresh home for players who value skill, fair competition and respect. Our goal is simple: bring players together, create meaningful matches and let every result speak for itself.</p>
+            <p className="announcement-lead">A new competitive arena is taking shape.</p>
+            <p className="announcement-body">Counter Flame is building a competitive home for players who value skill, fair competition and respect. Find your rivals, build your squad and let every result speak for itself.</p>
             <div className="announcement-rule"><span>01 / RESPECT EVERY PLAYER</span><span>02 / PLAY FAIR</span><span>03 / EARN YOUR PLACE</span></div>
-            <div className="announcement-note">PLEASE NOTE — Some platform features are still in development. Matchmaking, player accounts and rankings will become available after their systems are ready.</div>
+            <div className="announcement-note">PLATFORM UPDATE — Matchmaking, player accounts and rankings are being prepared. Features will go live only when their systems are ready.</div>
             <div className="announcement-actions">
-              <button className="accept-button" onClick={() => setAnnouncement(false)}>KABUL ET <ArrowUpRight size={16}/></button>
-              <button className="continue-button" onClick={() => setAnnouncement(false)}>DEVAM ET <ChevronRight size={16}/></button>
+              <button className="accept-button" onClick={dismissAnnouncement}>I UNDERSTAND <ArrowUpRight size={16}/></button>
+              <button className="continue-button" onClick={dismissAnnouncement}>ENTER THE ARENA <ChevronRight size={16}/></button>
             </div>
             <div className="announcement-footer"><span>COUNTER FLAME / COMPETITIVE PLATFORM</span><span>BUILT FOR THE COMPETITIVE SPIRIT.</span></div>
           </div>
