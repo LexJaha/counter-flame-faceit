@@ -44,7 +44,7 @@ export default function Home() {
     if (!supabase) return;
     supabase.auth.getSession().then(({ data }) => setUser(data.session?.user ?? null));
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => setUser(session?.user ?? null));
-    return user ? <PlayerDashboard playerName={playerName} email={user?.email} onSignOut={signOut} /> : () => listener.subscription.unsubscribe();
+    return () => listener.subscription.unsubscribe();
   }, [supabase]);
 
   const openAuth = (mode: "signin" | "signup") => {
@@ -166,7 +166,7 @@ export default function Home() {
 
   const playerName = user?.user_metadata?.username || user?.email?.split("@")[0] || "PLAYER";
 
-  return (
+  return user ? <PlayerDashboard playerName={playerName} email={user.email} onSignOut={signOut} /> : (
     <main className="arena-app">
       <div className="arena-atmosphere" aria-hidden="true">
         <div className="atmo-glow atmo-one"/><div className="atmo-glow atmo-two"/><div className="atmo-glow atmo-three"/>
