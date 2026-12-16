@@ -44,7 +44,7 @@ export default function Home() {
     if (!supabase) return;
     supabase.auth.getSession().then(({ data }) => setUser(data.session?.user ?? null));
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => setUser(session?.user ?? null));
-    return () => listener.subscription.unsubscribe();
+    return user ? <PlayerDashboard playerName={playerName} email={user?.email} onSignOut={signOut} /> : () => listener.subscription.unsubscribe();
   }, [supabase]);
 
   const openAuth = (mode: "signin" | "signup") => {
