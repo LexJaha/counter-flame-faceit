@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { createClient, type User } from "@supabase/supabase-js";
+import PlayerDashboard from "./player-dashboard";
 import {
   ArrowRight, ArrowUpRight, Activity, ChevronDown, Crosshair, Crown,
   Gamepad2, Globe2, Menu, ShieldCheck, Sparkles, Swords, Trophy, Users,
