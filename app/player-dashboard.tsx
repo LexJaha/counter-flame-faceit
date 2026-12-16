@@ -8,7 +8,7 @@ import {
   Trophy, Upload, Users, X, Zap, Copy, LockKeyhole, Crown, ChartNoAxesCombined
 } from "lucide-react";
 
-type Props = { playerName: string; email?: string; onSignOut: () => void };
+type Props = { playerName: string; email?: string };
 
 const formats = [
   { id: "1V1", name: "DUEL", note: "Pure individual skill", icon: Crosshair },
@@ -47,7 +47,7 @@ const copy = {
   },
 };
 
-export default function PlayerDashboard({ playerName, email, onSignOut }: Props) {
+export default function PlayerDashboard({ playerName, email }: Props) {
   const [section, setSection] = useState("overview");
   const [format, setFormat] = useState("5V5");
   const [language, setLanguage] = useState<"en" | "tr">("en");
@@ -84,7 +84,7 @@ export default function PlayerDashboard({ playerName, email, onSignOut }: Props)
         <div className="cf-side-promo"><div><Flame size={18}/><span>THE NEXT ROUND<br/><b>STARTS WITH YOU.</b></span></div><small>Build your record. Earn your rank.</small></div>
         <button className={"cf-side-link " + (section === "settings" ? "active" : "")} onClick={() => go("settings")}><Settings size={17}/>{t.settings}</button>
         <button className="cf-side-link" onClick={() => setNotice("Support centre is being prepared.")}><CircleHelp size={17}/>{t.help}</button>
-        <div className="cf-sidebar-user"><div className="cf-avatar">{initial}</div><div><b>{playerName}</b><small>{t.online}</small></div><button onClick={onSignOut} aria-label={t.signout}><LogOut size={16}/></button></div>
+        <div className="cf-sidebar-user"><div className="cf-avatar">{initial}</div><div><b>{playerName}</b><small>{t.online}</small></div></div>
       </aside>
 
       {mobileMenu && <button className="cf-mobile-scrim" aria-label="Close menu" onClick={() => setMobileMenu(false)}/>}
@@ -129,7 +129,7 @@ export default function PlayerDashboard({ playerName, email, onSignOut }: Props)
 
           {section === "verification" && <><div className="cf-page-heading"><span className="cf-eyebrow"><i/> FAIR PLAY SYSTEM</span><h1>{t.verification}</h1><p>Evidence and result review workspace.</p></div><section className="cf-panel cf-verify-panel"><div className="cf-verify-icon"><ShieldCheck size={25}/></div><h2>{t.verifyTitle}</h2><p>{t.verifyText}</p><label className="cf-upload-box"><Upload size={21}/><b>{t.upload}</b><small>{fileName || t.noFile}</small><input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>setFileName(e.target.files?.[0]?.name || "")}/></label><span className="cf-coming-tag">SECURE UPLOAD & AI REVIEW PENDING</span></section></>}
 
-          {section === "settings" && <><div className="cf-page-heading"><span className="cf-eyebrow"><i/> ACCOUNT PREFERENCES</span><h1>{t.settings}</h1><p>Manage your player account and interface preferences.</p></div><section className="cf-panel cf-settings-panel"><div className="cf-settings-row"><div><b>{t.profile}</b><small>{playerName} · {email || "Email unavailable"}</small></div><div className="cf-avatar">{initial}</div></div><div className="cf-settings-row"><div><b>{t.language}</b><small>Choose your interface language</small></div><button className="cf-setting-action" onClick={()=>setLanguage(language==="en"?"tr":"en")}>{language==="en"?t.english:t.turkish} <Globe2 size={15}/></button></div><div className="cf-settings-row"><div><b>Security</b><small>Authentication is managed by Supabase Auth.</small></div><LockKeyhole size={18}/></div><div className="cf-settings-row"><div><b>Session</b><small>Sign out of your Counter Flame account.</small></div><button className="cf-signout-btn" onClick={onSignOut}><LogOut size={15}/>{t.signout}</button></div></section></>}
+          {section === "settings" && <><div className="cf-page-heading"><span className="cf-eyebrow"><i/> ACCOUNT PREFERENCES</span><h1>{t.settings}</h1><p>Manage your player account and interface preferences.</p></div><section className="cf-panel cf-settings-panel"><div className="cf-settings-row"><div><b>{t.profile}</b><small>{playerName} · {email || "Email unavailable"}</small></div><div className="cf-avatar">{initial}</div></div><div className="cf-settings-row"><div><b>{t.language}</b><small>Choose your interface language</small></div><button className="cf-setting-action" onClick={()=>setLanguage(language==="en"?"tr":"en")}>{language==="en"?t.english:t.turkish} <Globe2 size={15}/></button></div><div className="cf-settings-row"><div><b>Security</b><small>Authentication is managed by Supabase Auth.</small></div><LockKeyhole size={18}/></div><div className="cf-settings-row"><div><b>Session</b><small>Sign out of your Counter Flame account.</small></div><span className="cf-coming-tag">ACCOUNT ACCESS LATER</span></div></section></>}
         </div>
         <footer className="cf-dash-footer"><span>COUNTER FLAME <b>·</b> COMPETITIVE NETWORK</span><span>BUILT FOR THE COMPETITIVE SPIRIT.</span></footer>
       </section>
